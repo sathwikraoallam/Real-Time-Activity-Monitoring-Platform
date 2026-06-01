@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: activity-monitor-api
+  labels:
+    app: activity-monitor-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: activity-monitor-api
+  template:
+    metadata:
+      labels:
+        app: activity-monitor-api
+    spec:
+      containers:
+        - name: api
+          image: activity-monitor-api:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: activity-monitor-secrets
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: activity-monitor-api
+spec:
+  selector:
+    app: activity-monitor-api
+  ports:
+    - port: 80
+      targetPort: 8000
+  type: ClusterIP

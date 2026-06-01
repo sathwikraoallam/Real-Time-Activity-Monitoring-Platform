@@ -1,0 +1,26 @@
+FROM python:3.12-slim AS base
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake g++ git libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY CMakeLists.txt ./
+COPY cpp ./cpp
+COPY configs ./configs
+
+COPY python/api/pyproject.toml ./python/api/
+COPY python/api/app ./python/api/app/
+COPY scripts/ ./scripts/
+COPY configs/ ./configs/
+COPY migrations/ ./migrations/
+
+WORKDIR /app/python/api
+RUN pip install --no-cache-dir -e .
+
+ENV PYTHONPATH=/app/python/api
+WORKDIR /app
+
+EXPOSE 8000 9091
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--app-dir", "python/api"]

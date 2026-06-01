@@ -1,0 +1,43 @@
+# Build
+build/
+cmake-build-*/
+dist/
+*.egg-info/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+web/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Env
+.env
+.env.local
+
+# Logs & data
+*.log
+data/
+*.parquet
+
+# Coverage
+htmlcov/
+.coverage
+coverage/
+
+# Playwright
+test-results/
+playwright-report/
+
+# C++
+*.o
+*.a
+*.so
+*.dylib

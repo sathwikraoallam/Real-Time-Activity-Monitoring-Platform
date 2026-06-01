@@ -1,0 +1,39 @@
+environment: development
+log_level: DEBUG
+
+engine:
+  worker_threads: 4
+  queue_capacity: 50000
+  drop_policy: drop_oldest  # drop_oldest | drop_newest | block
+  batch_size: 64
+
+aggregation:
+  windows:
+    - 10s
+    - 1m
+    - 5m
+    - 1h
+
+validation:
+  max_timestamp_skew_seconds: 300
+  max_event_age_hours: 168
+  max_attributes: 64
+  max_attribute_key_length: 128
+  max_attribute_value_length: 4096
+  max_log_payload_bytes: 65536
+
+rate_limit:
+  requests_per_second: 500
+  burst: 1000
+
+alerts:
+  config_file: configs/alert_rules.yaml
+
+replay:
+  max_speed_multiplier: 100.0
+
+sampling:
+  adaptive_enabled: true
+  base_sample_rate: 1.0
+  overload_sample_rate: 0.1
+  overload_queue_threshold: 0.85

@@ -1,0 +1,2 @@
+add_executable(ingest_benchmark ingest_benchmark.cpp)
+target_link_libraries(ingest_benchmark PRIVATE monitor_core)

@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package monitor.events.v1;
+
+option go_package = "github.com/activity-monitor/events/v1";
+
+message MetricSample {
+  string name = 1;
+  double value = 2;
+  string unit = 3;
+}
+
+message LogPayload {
+  string message = 1;
+  string level = 2;
+  map<string, string> fields = 3;
+}
+
+message ActivityEvent {
+  string event_id = 1;
+  string source_service = 2;
+  string host_id = 3;
+  string environment = 4;
+  string event_type = 5;
+  string severity = 6;
+  int64 timestamp_ms = 7;
+  string trace_id = 8;
+  string span_id = 9;
+  string user_id = 10;
+  string session_id = 11;
+  string request_id = 12;
+  map<string, string> attributes = 13;
+  repeated MetricSample metrics = 14;
+  LogPayload log = 15;
+  double latency_ms = 16;
+}
+
+message IngestRequest {
+  ActivityEvent event = 1;
+  string idempotency_key = 2;
+}
+
+message BatchIngestRequest {
+  repeated ActivityEvent events = 1;
+  string idempotency_key = 2;
+}
+
+message IngestResponse {
+  int32 accepted = 1;
+  int32 rejected = 2;
+  repeated string errors = 3;
+}
+
+service EventIngestionService {
+  rpc IngestEvent(IngestRequest) returns (IngestResponse);
+  rpc IngestBatch(BatchIngestRequest) returns (IngestResponse);
+}

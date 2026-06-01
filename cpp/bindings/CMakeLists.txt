@@ -1,0 +1,2 @@
+pybind11_add_module(monitor_native bindings.cpp)
+target_link_libraries(monitor_native PRIVATE monitor_core)

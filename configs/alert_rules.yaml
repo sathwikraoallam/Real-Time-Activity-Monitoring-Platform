@@ -1,0 +1,62 @@
+rules:
+  - id: high_error_rate
+    name: High error rate
+    type: threshold
+    metric: error_rate
+    window: 1m
+    threshold: 0.05
+    severity: critical
+    enabled: true
+
+  - id: latency_p99_spike
+    name: P99 latency spike
+    type: threshold
+    metric: latency_p99_ms
+    window: 1m
+    threshold: 2000
+    severity: warning
+    enabled: true
+
+  - id: throughput_deviation
+    name: Throughput deviation
+    type: moving_average_deviation
+    metric: throughput
+    window: 5m
+    deviation_factor: 3.0
+    severity: warning
+    enabled: true
+
+  - id: traffic_spike
+    name: Sudden traffic spike
+    type: spike
+    metric: throughput
+    window: 10s
+    spike_factor: 5.0
+    severity: warning
+    enabled: true
+
+  - id: service_silence
+    name: Service silence
+    type: silence
+    window: 5m
+    silence_seconds: 120
+    severity: critical
+    enabled: true
+
+  - id: queue_depth_high
+    name: Queue depth high
+    type: threshold
+    metric: queue_depth
+    window: 10s
+    threshold: 80000
+    severity: warning
+    enabled: true
+
+  - id: ingestion_lag
+    name: Ingestion lag high
+    type: threshold
+    metric: ingestion_lag_ms
+    window: 1m
+    threshold: 5000
+    severity: warning
+    enabled: true
